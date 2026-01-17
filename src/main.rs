@@ -8,7 +8,7 @@ fn main() -> ! {
     let dp = arduino_hal::Peripherals::take().unwrap();
     let pins = arduino_hal::pins!(dp);
     arduino_console::init_console(dp.USART0, pins.d0, pins.d1.into_output());
-    let mut led = pins.d13.into_output_high();
+    let mut led = pins.d9.into_output_high();
     loop {
         arduino_console::println!("hello world");
         led.toggle().then_delay(500);
